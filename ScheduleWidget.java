@@ -59,6 +59,14 @@ public class ScheduleWidget extends AppWidgetProvider {
     int dow = n.get(Calendar.DAY_OF_WEEK) - 1;
     int min = n.get(Calendar.HOUR_OF_DAY) * 60 + n.get(Calendar.MINUTE);
     String[] L = Data.S[dow];
+        String today = ymd(n);
+    String[] vac = null;
+    String nextVac = null;
+    for (String[] x : Data.VAC) {
+      if (today.compareTo(x[1]) >= 0 && today.compareTo(x[2]) <= 0) vac = x;
+      else if (today.compareTo(x[1]) < 0 && nextVac == null) nextVac = x[1];
+    }
+    String[] L = vac != null ? new String[0] : Data.S[dow];
     int cur = -1, nxt = -1, first = -1;
     for (int i = 0; i < L.length; i++) {
       if (L[i].isEmpty()) continue;
