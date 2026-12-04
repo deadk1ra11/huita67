@@ -27,7 +27,23 @@ public class ScheduleWidget extends AppWidgetProvider {
     m.updateAppWidget(ids, build(c));
     schedule(c);
   }
-
+  static String ymd(Calendar c) {
+    return String.format("%04d-%02d-%02d", c.get(Calendar.YEAR),
+      c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
+  }
+  static Calendar day(String s) {
+    Calendar c = Calendar.getInstance();
+    c.set(Integer.parseInt(s.substring(0, 4)),
+      Integer.parseInt(s.substring(5, 7)) - 1,
+      Integer.parseInt(s.substring(8)), 0, 0, 0);
+    c.set(Calendar.MILLISECOND, 0);
+    return c;
+  }
+  static int diff(String a, String b) {
+    return (int) Math.round(
+      (day(b).getTimeInMillis() - day(a).getTimeInMillis()) / 86400000.0);
+  }
+  static String dm(String s) { return s.substring(8) + "." + s.substring(5, 7); }
   static String nm(String s) { return s.split("\\|", -1)[0]; }
   static String rm(String s) {
     String r = s.split("\\|", -1)[1];
