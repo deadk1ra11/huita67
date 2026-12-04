@@ -97,6 +97,19 @@ public class ScheduleWidget extends AppWidgetProvider {
         }
       }
     }
+        if (vac != null) {
+      t1 = "Каникулы";
+      s1 = "до " + dm(vac[2]) + " · ещё " + (diff(today, vac[2]) + 1) + " дн.";
+      Calendar x = day(vac[2]);
+      x.add(Calendar.DAY_OF_MONTH, 1);
+      while (Data.S[x.get(Calendar.DAY_OF_WEEK) - 1].length == 0)
+        x.add(Calendar.DAY_OF_MONTH, 1);
+      int d = x.get(Calendar.DAY_OF_WEEK) - 1;
+      t2 = nm(Data.S[d][0]);
+      s2 = Data.DN[d] + " " + dm(ymd(x)) + " · " + hm(Data.T[0][0]);
+    }
+    v.setTextViewText(R.id.vac, vac != null ? ""
+      : (nextVac != null ? "До каникул: " + diff(today, nextVac) + " дн." : ""));
     v.setTextViewText(R.id.t1, t1);
     v.setTextViewText(R.id.s1, s1);
     v.setTextViewText(R.id.t2, t2);
