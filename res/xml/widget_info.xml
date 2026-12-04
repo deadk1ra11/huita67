@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-  <solid android:color="#171A21"/>
-  <corners android:radius="22dp"/>
-  <stroke android:width="1dp" android:color="#262B36"/>
-</shape>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+  android:minWidth="250dp"
+  android:minHeight="110dp"
+  android:updatePeriodMillis="1800000"
+  android:initialLayout="@layout/widget"
+  android:resizeMode="horizontal|vertical"
+  android:widgetCategory="home_screen"/>
