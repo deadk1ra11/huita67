@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical"
+  android:padding="14dp"
+  android:background="@drawable/widget_bg">
+  <TextView android:text="СЕЙЧАС" android:textSize="10sp"
+    android:textColor="#8A90A0" android:layout_width="wrap_content"
+    android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/t1" android:textSize="18sp"
+    android:textStyle="bold" android:textColor="#E8EAF0" android:maxLines="1"
+    android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/s1" android:textSize="12sp"
+    android:textColor="#4CD98A" android:maxLines="1"
+    android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <View android:layout_width="match_parent" android:layout_height="1dp"
+    android:layout_marginTop="8dp" android:layout_marginBottom="8dp"
+    android:background="#262B36"/>
+  <TextView android:text="ДАЛЬШЕ" android:textSize="10sp"
+    android:textColor="#8A90A0" android:layout_width="wrap_content"
+    android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/t2" android:textSize="15sp"
+    android:textStyle="bold" android:textColor="#6C8CFF" android:maxLines="1"
+    android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  <TextView android:id="@+id/s2" android:textSize="12sp"
+    android:textColor="#8A90A0" android:maxLines="1"
+    android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
